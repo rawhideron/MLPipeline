@@ -4,5 +4,6 @@ datasets==5.0.1
 accelerate>=1.1.0
 scikit-learn==1.9.1
 numpy==1.24.3
+pyarrow==25.0.1  # pyarrow 26 needs NumPy 2; mlflow 3.18 allows <27
 pyyaml==6.0.1
 mlflow==3.18.0

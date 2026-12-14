@@ -5,6 +5,7 @@ datasets==5.0.1
 pandas==2.1.4
 scikit-learn==1.9.1
 numpy==1.24.3
+pyarrow==25.0.1  # pyarrow 26 needs NumPy 2; mlflow 3.18 allows <27
 
 fastapi==0.109.0
 uvicorn==0.27.0
