@@ -8,7 +8,9 @@ jobs:
   test:
     name: Test & Coverage
     runs-on: ubuntu-latest
-    if: github.event.pull_request.base.ref == 'dev'
+    # Skip only the dev -> main promotion (already tested on dev). PRs straight
+    # into main, like Dependabot security updates, must run the tests too.
+    if: github.event.pull_request.base.ref == 'dev' || github.event.pull_request.head.ref != 'dev'
 
     steps:
       - uses: actions/checkout@v4
