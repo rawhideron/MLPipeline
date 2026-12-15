@@ -1,6 +1,8 @@
 # Core ML/Data
 torch==2.13.0
 transformers==5.10.1
+datasets==5.0.1
+accelerate>=1.1.0
 pandas==2.1.4
 polars==0.19.19
 scikit-learn==1.9.1
@@ -13,10 +15,10 @@ uvicorn==0.27.0
 pydantic==2.5.3
 python-multipart==0.0.31
 
-# Orchestration
-apache-airflow==3.3.1
-apache-airflow-providers-kubernetes==8.5.0
-apache-airflow-providers-postgres==5.10.0
+# Orchestration: Airflow is not installed from this file. It runs from its own
+# image (helm/mlpipeline-airflow), and Airflow 3.x needs uvicorn>=0.37, which
+# conflicts with the serving pins above. DAGs use KubernetesPodOperator from
+# apache-airflow-providers-cncf-kubernetes in that image.
 
 # Database
 psycopg2-binary==2.9.9
@@ -26,6 +28,7 @@ SQLAlchemy==2.0.23
 python-keycloak==3.8.0
 authlib==1.9.1
 PyJWT==2.15.0
+cryptography>=43.0.0  # RS256 keys for PyJWT. Upper bound comes from mlflow
 
 # Data Validation & Versioning
 great-expectations==0.18.13
@@ -37,6 +40,9 @@ mlflow==3.18.0
 
 # Monitoring & Logging
 python-json-logger==2.0.7
+opentelemetry-sdk==1.26.0
+opentelemetry-exporter-otlp-proto-grpc==1.26.0
+opentelemetry-instrumentation-fastapi==0.47b0
 
 # Testing
 pytest==9.0.3
