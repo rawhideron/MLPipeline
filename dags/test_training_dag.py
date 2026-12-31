@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 
 NAMESPACE = "mlpipeline"
 # Same image as mlpipeline_training (dags/training_dag.py TRAINING_IMAGE)
-IMAGE = "kind-registry:5000/mlpipeline-training:1.0.10"
+IMAGE = "kind-registry:5000/mlpipeline-training:1.0.11"
 
 default_args = {
     "owner": "mlpipeline",
